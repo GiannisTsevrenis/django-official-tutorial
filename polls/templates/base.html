@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Polls{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'polls/style.css' %}">
+</head>
+<body>
+
+{% if request.resolver_match.url_name != "index" %}
+<nav>
+    <a href="{% url 'polls:index' %}" class="btn btn-secondary">
+        Home page
+    </a>
+</nav>
+<hr>
+{% endif %}
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+
+</body>
+</html>
